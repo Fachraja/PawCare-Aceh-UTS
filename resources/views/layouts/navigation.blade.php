@@ -8,7 +8,7 @@
 
                <!-- Logo PawCare -->
 <div class="shrink-0 flex items-center">
-    <a href="{{ route('cats.index') }}">
+    <a href="{{ route(Auth::user()->dashboardRoute()) }}">
         <img src="/images/Pawcare-logo.png"
              alt="PawCare Aceh"
              style="height:60px;">
@@ -19,7 +19,7 @@
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
 
                     <!-- DASHBOARD -->
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard', '*.dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
 
@@ -27,6 +27,12 @@
                     <x-nav-link :href="route('cats.index')" :active="request()->routeIs('cats.*')">
                         🐱 Kucing
                     </x-nav-link>
+
+                    @if(Auth::user()->isAdmin())
+                        <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
+                            👥 Pengguna
+                        </x-nav-link>
+                    @endif
 
                 </div>
             </div>
@@ -37,7 +43,7 @@
 
                     <x-slot name="trigger">
                         <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
-                            <div>{{ Auth::user()->name }}</div>
+                            <div>{{ Auth::user()->name }} <span class="ms-1 text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-600">{{ ucfirst(Auth::user()->role) }}</span></div>
 
                             <div class="ms-1">
                                 <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -94,7 +100,7 @@
 
         <div class="pt-2 pb-3 space-y-1">
 
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard', '*.dashboard')">
                 Dashboard
             </x-responsive-nav-link>
 
@@ -102,6 +108,12 @@
             <x-responsive-nav-link :href="route('cats.index')" :active="request()->routeIs('cats.*')">
                 🐱 Kucing
             </x-responsive-nav-link>
+
+            @if(Auth::user()->isAdmin())
+                <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
+                    👥 Pengguna
+                </x-responsive-nav-link>
+            @endif
 
         </div>
 

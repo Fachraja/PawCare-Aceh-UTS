@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CatController;
 use App\Http\Controllers\EntrustmentController;
@@ -10,38 +12,74 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::middleware(['auth', 'verified'])->group(function () {
+
+    // /dashboard mengarahkan user ke dashboard sesuai rolenya
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // =========================
+    // DASHBOARD PER ROLE
+    // =========================
+    Route::get('/admin/dashboard', [DashboardController::class, 'admin'])
+        ->middleware('role:admin')
+        ->name('admin.dashboard');
+
+    Route::get('/owner/dashboard', [DashboardController::class, 'owner'])
+        ->middleware('role:owner')
+        ->name('owner.dashboard');
+
+    Route::get('/adopter/dashboard', [DashboardController::class, 'adopter'])
+        ->middleware('role:adopter')
+        ->name('adopter.dashboard');
+});
 
 Route::middleware('auth')->group(function () {
 
     // =========================
-    // DATA KUCING
+    // ADMIN: KELOLA PENGGUNA
     // =========================
-    Route::resource('cats', CatController::class);
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+        Route::patch('/users/{user}/role', [AdminUserController::class, 'updateRole'])->name('users.role');
+    });
 
     // =========================
-    // ADOPSI KUCING
+    // DATA KUCING
     // =========================
-    Route::post(
-        '/cats/{cat}/adopt',
-        [CatController::class, 'adopt']
-    )->name('cats.adopt');
+    // Semua role boleh melihat daftar dan detail kucing
+    Route::resource('cats', CatController::class)->only(['index', 'show']);
+
+    // Admin & owner boleh tambah / ubah / hapus (owner dibatasi kucing miliknya di controller)
+    Route::middleware('role:admin,owner')->group(function () {
+        Route::resource('cats', CatController::class)->except(['index', 'show']);
+    });
+
+    // =========================
+    // ADOPSI KUCING (khusus adopter)
+    // =========================
+    Route::post('/cats/{cat}/adopt', [CatController::class, 'adopt'])
+        ->middleware('role:adopter')
+        ->name('cats.adopt');
 
     // =========================
     // PENITIPAN KUCING
     // =========================
-    Route::resource('entrustments', EntrustmentController::class)
-        ->only(['index', 'create', 'store']);
+    // Owner mengajukan penitipan
+    Route::middleware('role:owner')->group(function () {
+        Route::resource('entrustments', EntrustmentController::class)
+            ->only(['create', 'store']);
+    });
+
+    // Admin & owner melihat daftar penitipan
+    Route::get('/entrustments', [EntrustmentController::class, 'index'])
+        ->middleware('role:admin,owner')
+        ->name('entrustments.index');
 
     // =========================
-    // LOKASI PENAMPUNGAN
+    // LOKASI PENAMPUNGAN (semua role)
     // =========================
-    Route::get(
-        '/shelters',
-        [ShelterController::class, 'index']
-    )->name('shelters.index');
+    Route::get('/shelters', [ShelterController::class, 'index'])
+        ->name('shelters.index');
 
     // =========================
     // PROFILE

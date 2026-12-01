@@ -16,11 +16,13 @@
 
                 <div class="flex flex-wrap gap-2 mt-4 md:mt-0">
 
-                    {{-- Penitipan --}}
+                    {{-- Penitipan (admin & owner) --}}
+                    @if(auth()->user()->hasRole('admin', 'owner'))
                     <a href="{{ route('entrustments.index') }}"
                        class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-3 rounded-xl shadow-md">
                         🏠 Penitipan Kucing
                     </a>
+                    @endif
 
                     {{-- Lokasi Penampungan --}}
                     <a href="{{ route('shelters.index') }}"
@@ -28,11 +30,13 @@
                         📍 Lokasi Penampungan
                     </a>
 
-                    {{-- Tambah Kucing --}}
+                    {{-- Tambah Kucing (admin & owner) --}}
+                    @if(auth()->user()->hasRole('admin', 'owner'))
                     <a href="{{ route('cats.create') }}"
                        class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-3 rounded-xl shadow-md">
                         + Tambah Kucing
                     </a>
+                    @endif
 
                 </div>
             </div>
@@ -155,7 +159,9 @@
                                     </a>
 
                                     {{-- Adopsi --}}
-                                    @if($cat->status === 'tersedia')
+                                    @if(! auth()->user()->isAdopter())
+                                        {{-- hanya adopter yang bisa mengadopsi --}}
+                                    @elseif($cat->status === 'tersedia')
 
                                         <form action="{{ route('cats.adopt', $cat->id) }}"
                                               method="POST">
@@ -181,7 +187,8 @@
 
                                 </div>
 
-                                {{-- Tombol Edit dan Hapus --}}
+                                {{-- Tombol Edit dan Hapus (admin / owner pemilik) --}}
+                                @if(auth()->user()->canManageCat($cat))
                                 <div class="flex mt-2">
 
                                     {{-- Edit --}}
@@ -208,6 +215,7 @@
                                     </form>
 
                                 </div>
+                                @endif
 
                             </div>
 

@@ -19,10 +19,12 @@
 
                 <div class="mt-4 md:mt-0 flex flex-wrap gap-3">
 
+                    @if(auth()->user()->isOwner())
                     <a href="{{ route('entrustments.create') }}"
                        class="bg-blue-500 hover:bg-blue-600 text-white px-5 py-3 rounded-xl shadow-md">
                         + Ajukan Penitipan
                     </a>
+                    @endif
 
                     <a href="{{ route('cats.index') }}"
                        class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-3 rounded-xl shadow-md">

@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use HotelSeeder;
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
@@ -21,7 +20,10 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
-        $this->call(HotelSeeder::class);
+        $this->call([
+            UserSeeder::class,
+            ShelterSeeder::class,
+        ]);
     }
 
 }

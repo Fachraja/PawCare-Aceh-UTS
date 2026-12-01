@@ -27,10 +27,29 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_OWNER = 'owner';
+    public const ROLE_ADOPTER = 'adopter';
+
+    public const ROLES = [
+        self::ROLE_ADMIN,
+        self::ROLE_OWNER,
+        self::ROLE_ADOPTER,
+    ];
+
+    /**
+     * Role yang boleh dipilih saat registrasi (admin dibuat lewat seeder / admin lain).
+     */
+    public const REGISTERABLE_ROLES = [
+        self::ROLE_ADOPTER,
+        self::ROLE_OWNER,
+    ];
+
     protected $fillable = [
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -65,5 +84,45 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function hasRole(string ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function isOwner(): bool
+    {
+        return $this->role === self::ROLE_OWNER;
+    }
+
+    public function isAdopter(): bool
+    {
+        return $this->role === self::ROLE_ADOPTER;
+    }
+
+    /**
+     * Admin boleh kelola semua kucing, owner hanya kucing miliknya sendiri.
+     */
+    public function canManageCat(Cat $cat): bool
+    {
+        return $this->isAdmin() || ($this->isOwner() && $cat->user_id === $this->id);
+    }
+
+    /**
+     * Nama route dashboard sesuai role.
+     */
+    public function dashboardRoute(): string
+    {
+        return match ($this->role) {
+            self::ROLE_ADMIN => 'admin.dashboard',
+            self::ROLE_OWNER => 'owner.dashboard',
+            default => 'adopter.dashboard',
+        };
     }
 }
