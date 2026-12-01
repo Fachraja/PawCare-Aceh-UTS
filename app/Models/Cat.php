@@ -24,4 +24,9 @@ class Cat extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function adoptionRequests()
+    {
+        return $this->hasMany(AdoptionRequest::class);
+    }
 }

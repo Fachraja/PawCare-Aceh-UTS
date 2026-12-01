@@ -21,6 +21,10 @@
                     <p class="text-3xl font-bold text-rose-500">{{ $myCatsAdopted }}</p>
                 </div>
                 <div class="bg-white rounded-2xl shadow-md p-6">
+                    <p class="text-sm text-gray-500">Pengajuan Adopsi Masuk</p>
+                    <p class="text-3xl font-bold text-rose-500">{{ $incomingAdoptions }}</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-md p-6">
                     <p class="text-sm text-gray-500">Pengajuan Penitipan</p>
                     <p class="text-3xl font-bold text-blue-600">{{ $myEntrustments }}</p>
                 </div>
@@ -28,6 +32,7 @@
 
             <div class="flex flex-wrap gap-3">
                 <a href="{{ route('cats.create') }}" class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-3 rounded-xl shadow-md">+ Tambah Kucing</a>
+                <a href="{{ route('adoptions.index') }}" class="bg-rose-500 hover:bg-rose-600 text-white px-5 py-3 rounded-xl shadow-md">❤️ Pengajuan Adopsi</a>
                 <a href="{{ route('cats.index') }}" class="bg-indigo-500 hover:bg-indigo-600 text-white px-5 py-3 rounded-xl shadow-md">🐱 Data Kucing</a>
                 <a href="{{ route('entrustments.create') }}" class="bg-blue-500 hover:bg-blue-600 text-white px-5 py-3 rounded-xl shadow-md">+ Ajukan Penitipan</a>
                 <a href="{{ route('entrustments.index') }}" class="bg-blue-400 hover:bg-blue-500 text-white px-5 py-3 rounded-xl shadow-md">📋 Penitipan Saya</a>

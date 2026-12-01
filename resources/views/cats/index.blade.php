@@ -163,19 +163,10 @@
                                         {{-- hanya adopter yang bisa mengadopsi --}}
                                     @elseif($cat->status === 'tersedia')
 
-                                        <form action="{{ route('cats.adopt', $cat->id) }}"
-                                              method="POST">
-
-                                            @csrf
-
-                                            <button
-                                                type="submit"
-                                                onclick="return confirm('Yakin ingin mengajukan adopsi kucing ini?')"
-                                                class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg">
-                                                ❤️ Adopsi
-                                            </button>
-
-                                        </form>
+                                        <a href="{{ route('cats.show', $cat->id) }}"
+                                           class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg">
+                                            ❤️ Ajukan Adopsi
+                                        </a>
 
                                     @else
 

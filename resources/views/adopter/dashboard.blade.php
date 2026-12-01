@@ -7,9 +7,19 @@
                 <p class="text-gray-600 mt-2">Halo, {{ Auth::user()->name }}. Temukan kucing yang menunggu rumah baru.</p>
             </div>
 
-            <div class="bg-white rounded-2xl shadow-md p-6 mb-8 max-w-xs">
-                <p class="text-sm text-gray-500">Kucing Tersedia untuk Diadopsi</p>
-                <p class="text-3xl font-bold text-green-600">{{ $catsAvailable }}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                <div class="bg-white rounded-2xl shadow-md p-6">
+                    <p class="text-sm text-gray-500">Kucing Tersedia untuk Diadopsi</p>
+                    <p class="text-3xl font-bold text-green-600">{{ $catsAvailable }}</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-md p-6">
+                    <p class="text-sm text-gray-500">Pengajuan Menunggu</p>
+                    <p class="text-3xl font-bold text-yellow-600">{{ $myPending }}</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-md p-6">
+                    <p class="text-sm text-gray-500">Pengajuan Disetujui</p>
+                    <p class="text-3xl font-bold text-rose-500">{{ $myApproved }}</p>
+                </div>
             </div>
 
             @if($latestCats->count())
@@ -32,6 +42,7 @@
             @endif
 
             <div class="flex flex-wrap gap-3">
+                <a href="{{ route('adoptions.index') }}" class="bg-rose-500 hover:bg-rose-600 text-white px-5 py-3 rounded-xl shadow-md">📋 Riwayat Pengajuan</a>
                 <a href="{{ route('cats.index') }}" class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-3 rounded-xl shadow-md">🐱 Lihat Semua Kucing</a>
                 <a href="{{ route('shelters.index') }}" class="bg-green-500 hover:bg-green-600 text-white px-5 py-3 rounded-xl shadow-md">📍 Lokasi Penampungan</a>
             </div>
