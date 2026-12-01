@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Shelter;
+use Illuminate\Database\Seeder;
 
 class ShelterSeeder extends Seeder
 {

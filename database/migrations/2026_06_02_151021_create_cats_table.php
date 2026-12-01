@@ -9,28 +9,28 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-   public function up(): void
-{
-    Schema::create('cats', function (Blueprint $table) {
-        $table->id();
+    public function up(): void
+    {
+        Schema::create('cats', function (Blueprint $table) {
+            $table->id();
 
-        $table->foreignId('user_id')
-              ->constrained()
-              ->onDelete('cascade');
+            $table->foreignId('user_id')
+                ->constrained()
+                ->onDelete('cascade');
 
-        $table->string('nama');
-        $table->integer('umur');
-        $table->string('jenis_kelamin');
-        $table->string('ras')->nullable();
-        $table->string('warna')->nullable();
-        $table->string('lokasi');
-        $table->string('foto')->nullable();
-        $table->text('deskripsi')->nullable();
-        $table->string('status')->default('tersedia');
+            $table->string('nama');
+            $table->integer('umur');
+            $table->string('jenis_kelamin');
+            $table->string('ras')->nullable();
+            $table->string('warna')->nullable();
+            $table->string('lokasi');
+            $table->string('foto')->nullable();
+            $table->text('deskripsi')->nullable();
+            $table->string('status')->default('tersedia');
 
-        $table->timestamps();
-    });
-}
+            $table->timestamps();
+        });
+    }
 
     /**
      * Reverse the migrations.

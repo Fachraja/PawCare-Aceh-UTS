@@ -12,7 +12,7 @@ class CatController extends Controller
     {
         $cats = Cat::query()
             ->when($request->search, function ($query) use ($request) {
-                $query->where('nama', 'like', '%' . $request->search . '%');
+                $query->where('nama', 'like', '%'.$request->search.'%');
             })
             ->latest()
             ->get();
