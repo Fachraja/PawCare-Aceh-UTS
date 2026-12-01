@@ -78,6 +78,16 @@
             font-size:.95rem;
         }
 
+        select{
+            width:100%;
+            padding:14px 16px;
+            border:1px solid var(--line);
+            border-radius:14px;
+            font-size:.95rem;
+            background:#fff;
+        }
+
+        select:focus,
         input:focus{
             outline:none;
             border-color:var(--green);
@@ -135,6 +145,17 @@
                 name="email"
                 value="{{ old('email') }}"
                 required>
+        </div>
+
+        <div class="field">
+            <label>Daftar sebagai</label>
+            <select name="role" required>
+                <option value="adopter" @selected(old('role', 'adopter') === 'adopter')>Adopter (ingin mengadopsi kucing)</option>
+                <option value="owner" @selected(old('role') === 'owner')>Owner (pemilik / penitip kucing)</option>
+            </select>
+            @error('role')
+                <small style="color:#dc2626">{{ $message }}</small>
+            @enderror
         </div>
 
         <div class="field">

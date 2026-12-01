@@ -10,7 +10,13 @@ class EntrustmentController extends Controller
 {
     public function index()
     {
-        $entrustments = Entrustment::latest()->get();
+        $user = Auth::user();
+
+        // Admin melihat semua pengajuan, owner hanya pengajuan miliknya.
+        $entrustments = Entrustment::query()
+            ->when(! $user->isAdmin(), fn ($query) => $query->where('user_id', $user->id))
+            ->latest()
+            ->get();
 
         return view('entrustments.index', compact('entrustments'));
     }

@@ -119,6 +119,12 @@
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
+        @if ($errors->any())
+            <div style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:14px;padding:12px 16px;margin-bottom:18px;font-size:.9rem">
+                {{ $errors->first() }}
+            </div>
+        @endif
+
         <div class="field">
             <label>Email</label>
             <input

@@ -155,7 +155,9 @@
                     <!-- Tombol -->
                     <div class="flex flex-col gap-3 mt-8">
 
-                        @if($cat->status === 'tersedia')
+                        @if(! auth()->user()->isAdopter())
+                            {{-- hanya adopter yang bisa mengadopsi --}}
+                        @elseif($cat->status === 'tersedia')
                             <form action="{{ route('cats.adopt', $cat) }}"
                                   method="POST"
                                   onsubmit="return confirm('Apakah kamu yakin ingin mengajukan adopsi untuk kucing ini?')">
@@ -177,11 +179,13 @@
 
                         <div class="flex gap-3">
 
+                            @if(auth()->user()->canManageCat($cat))
                             <a href="{{ route('cats.edit', $cat) }}"
                                class="flex-1 text-center bg-blue-600 hover:bg-blue-700
                                       text-white font-semibold py-3 rounded-lg">
                                 Edit Data
                             </a>
+                            @endif
 
                             <a href="{{ route('cats.index') }}"
                                class="flex-1 text-center bg-gray-200 hover:bg-gray-300

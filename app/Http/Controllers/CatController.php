@@ -66,11 +66,15 @@ class CatController extends Controller
 
     public function edit(Cat $cat)
     {
+        $this->authorizeManage($cat);
+
         return view('cats.edit', compact('cat'));
     }
 
     public function update(Request $request, Cat $cat)
     {
+        $this->authorizeManage($cat);
+
         $request->validate([
             'nama' => 'required',
             'umur' => 'required|integer',
@@ -95,6 +99,8 @@ class CatController extends Controller
 
     public function destroy(Cat $cat)
     {
+        $this->authorizeManage($cat);
+
         $cat->delete();
 
         return redirect()
@@ -121,5 +127,17 @@ class CatController extends Controller
                 'success',
                 'Kucing berhasil diajukan untuk diadopsi.'
             );
+    }
+
+    /**
+     * Admin boleh semua kucing, owner hanya kucing miliknya.
+     */
+    private function authorizeManage(Cat $cat): void
+    {
+        abort_unless(
+            Auth::user()->canManageCat($cat),
+            403,
+            'Anda hanya dapat mengelola kucing milik Anda sendiri.'
+        );
     }
 }
