@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AdoptionRequest;
 use App\Models\Cat;
 use App\Models\Entrustment;
 use App\Models\User;
@@ -28,6 +29,7 @@ class DashboardController extends Controller
             'catsAvailable' => Cat::where('status', 'tersedia')->count(),
             'catsAdopted' => Cat::where('status', 'diadopsi')->count(),
             'totalEntrustments' => Entrustment::count(),
+            'pendingAdoptions' => AdoptionRequest::where('status', 'menunggu')->count(),
         ]);
     }
 
@@ -40,12 +42,17 @@ class DashboardController extends Controller
             'myCatsAvailable' => Cat::where('user_id', $user->id)->where('status', 'tersedia')->count(),
             'myCatsAdopted' => Cat::where('user_id', $user->id)->where('status', 'diadopsi')->count(),
             'myEntrustments' => Entrustment::where('user_id', $user->id)->count(),
+            'incomingAdoptions' => AdoptionRequest::whereHas('cat', fn ($q) => $q->where('user_id', $user->id))->count(),
         ]);
     }
 
-    public function adopter()
+    public function adopter(Request $request)
     {
+        $user = $request->user();
+
         return view('adopter.dashboard', [
+            'myPending' => AdoptionRequest::where('user_id', $user->id)->where('status', 'menunggu')->count(),
+            'myApproved' => AdoptionRequest::where('user_id', $user->id)->where('status', 'disetujui')->count(),
             'catsAvailable' => Cat::where('status', 'tersedia')->count(),
             'latestCats' => Cat::where('status', 'tersedia')->latest()->take(3)->get(),
         ]);

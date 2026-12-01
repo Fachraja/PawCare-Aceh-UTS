@@ -61,7 +61,13 @@ class CatController extends Controller
 
     public function show(Cat $cat)
     {
-        return view('cats.show', compact('cat'));
+        $sudahMengajukan = Auth::user()->isAdopter()
+            && $cat->adoptionRequests()
+                ->where('user_id', Auth::id())
+                ->where('status', 'menunggu')
+                ->exists();
+
+        return view('cats.show', compact('cat', 'sudahMengajukan'));
     }
 
     public function edit(Cat $cat)
@@ -106,27 +112,6 @@ class CatController extends Controller
         return redirect()
             ->route('cats.index')
             ->with('success', 'Data kucing berhasil dihapus');
-    }
-
-    public function adopt(Cat $cat)
-    {
-        if ($cat->status !== 'tersedia') {
-            return back()->with(
-                'error',
-                'Kucing ini sudah tidak tersedia untuk diadopsi.'
-            );
-        }
-
-        $cat->update([
-            'status' => 'diadopsi',
-        ]);
-
-        return redirect()
-            ->route('cats.index')
-            ->with(
-                'success',
-                'Kucing berhasil diajukan untuk diadopsi.'
-            );
     }
 
     /**

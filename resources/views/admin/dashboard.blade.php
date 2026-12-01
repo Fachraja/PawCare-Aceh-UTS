@@ -36,6 +36,10 @@
                     <p class="text-sm text-gray-500">Diadopsi</p>
                     <p class="text-3xl font-bold text-rose-500">{{ $catsAdopted }}</p>
                 </div>
+                <a href="{{ route('adoptions.index', ['status' => 'menunggu']) }}" class="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition block">
+                    <p class="text-sm text-gray-500">Pengajuan Adopsi Menunggu</p>
+                    <p class="text-3xl font-bold text-yellow-600">{{ $pendingAdoptions }}</p>
+                </a>
                 <div class="bg-white rounded-2xl shadow-md p-6">
                     <p class="text-sm text-gray-500">Pengajuan Penitipan</p>
                     <p class="text-3xl font-bold text-blue-600">{{ $totalEntrustments }}</p>
@@ -44,6 +48,7 @@
 
             <div class="flex flex-wrap gap-3">
                 <a href="{{ route('admin.users.index') }}" class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-3 rounded-xl shadow-md">👥 Kelola Pengguna</a>
+                <a href="{{ route('adoptions.index') }}" class="bg-rose-500 hover:bg-rose-600 text-white px-5 py-3 rounded-xl shadow-md">❤️ Pengajuan Adopsi</a>
                 <a href="{{ route('cats.index') }}" class="bg-indigo-500 hover:bg-indigo-600 text-white px-5 py-3 rounded-xl shadow-md">🐱 Data Kucing</a>
                 <a href="{{ route('entrustments.index') }}" class="bg-blue-500 hover:bg-blue-600 text-white px-5 py-3 rounded-xl shadow-md">🏠 Penitipan</a>
                 <a href="{{ route('shelters.index') }}" class="bg-green-500 hover:bg-green-600 text-white px-5 py-3 rounded-xl shadow-md">📍 Penampungan</a>

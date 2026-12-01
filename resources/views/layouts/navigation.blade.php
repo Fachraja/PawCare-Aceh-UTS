@@ -28,6 +28,10 @@
                         🐱 Kucing
                     </x-nav-link>
 
+                    <x-nav-link :href="route('adoptions.index')" :active="request()->routeIs('adoptions.*')">
+                        ❤️ Pengajuan
+                    </x-nav-link>
+
                     @if(Auth::user()->isAdmin())
                         <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
                             👥 Pengguna
@@ -107,6 +111,10 @@
             <!-- MOBILE KUCING -->
             <x-responsive-nav-link :href="route('cats.index')" :active="request()->routeIs('cats.*')">
                 🐱 Kucing
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('adoptions.index')" :active="request()->routeIs('adoptions.*')">
+                ❤️ Pengajuan
             </x-responsive-nav-link>
 
             @if(Auth::user()->isAdmin())
