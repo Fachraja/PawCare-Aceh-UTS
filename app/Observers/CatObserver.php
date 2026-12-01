@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Observers;
 
 use App\Models\Cat;
@@ -16,7 +17,7 @@ class CatObserver
                 'nama_kucing' => $cat->nama,
                 'status_lama' => $statusLama,
                 'status_baru' => $statusBaru,
-                'pesan' => "Status kucing {$cat->nama} berubah dari {$statusLama} menjadi {$statusBaru}."
+                'pesan' => "Status kucing {$cat->nama} berubah dari {$statusLama} menjadi {$statusBaru}.",
             ]);
         }
     }

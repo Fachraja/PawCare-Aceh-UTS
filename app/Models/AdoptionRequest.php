@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class AdoptionRequest extends Model
 {
     public const STATUS_MENUNGGU = 'menunggu';
+
     public const STATUS_DISETUJUI = 'disetujui';
+
     public const STATUS_DITOLAK = 'ditolak';
 
     protected $fillable = [

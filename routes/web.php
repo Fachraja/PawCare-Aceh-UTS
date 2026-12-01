@@ -2,10 +2,10 @@
 
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AdoptionRequestController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CatController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EntrustmentController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ShelterController;
 use Illuminate\Support\Facades\Route;
 
@@ -44,7 +44,7 @@ Route::middleware('auth')->group(function () {
         Route::patch('/users/{user}/role', [AdminUserController::class, 'updateRole'])->name('users.role');
     });
 
-        // =========================
+    // =========================
     // DATA KUCING
     // =========================
     // Admin & owner boleh tambah / ubah / hapus (owner dibatasi kucing miliknya di controller).
