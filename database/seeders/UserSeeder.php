@@ -9,15 +9,18 @@ use Illuminate\Support\Facades\Hash;
 class UserSeeder extends Seeder
 {
     /**
-     * Akun demo untuk tiap role. Password semua: "password"
-     * (ganti sebelum dipakai di production).
+     * Akun demo untuk tiap role.
+     * Password admin diambil dari ADMIN_PASSWORD (wajib diisi di production).
+     * Owner dan adopter memakai password demo "password".
      */
     public function run(): void
     {
+        $adminPassword = env('ADMIN_PASSWORD', 'password');
+
         $accounts = [
-            ['name' => 'Admin PawCare',   'email' => 'admin@pawcare.test',   'role' => User::ROLE_ADMIN],
-            ['name' => 'Owner PawCare',   'email' => 'owner@pawcare.test',   'role' => User::ROLE_OWNER],
-            ['name' => 'Adopter PawCare', 'email' => 'adopter@pawcare.test', 'role' => User::ROLE_ADOPTER],
+            ['name' => 'Admin PawCare',   'email' => 'admin@pawcare.test',   'role' => User::ROLE_ADMIN,   'password' => $adminPassword],
+            ['name' => 'Owner PawCare',   'email' => 'owner@pawcare.test',   'role' => User::ROLE_OWNER,   'password' => 'password'],
+            ['name' => 'Adopter PawCare', 'email' => 'adopter@pawcare.test', 'role' => User::ROLE_ADOPTER, 'password' => 'password'],
         ];
 
         foreach ($accounts as $account) {
@@ -26,7 +29,7 @@ class UserSeeder extends Seeder
                 [
                     'name' => $account['name'],
                     'role' => $account['role'],
-                    'password' => Hash::make('password'),
+                    'password' => Hash::make($account['password']),
                 ]
             );
         }
