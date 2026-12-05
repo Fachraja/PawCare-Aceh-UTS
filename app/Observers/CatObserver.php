@@ -13,7 +13,7 @@ class CatObserver
             $statusLama = $cat->getOriginal('status');
             $statusBaru = $cat->status;
 
-            Log::info('Perubahan Status Kucing PawCare', [
+            Log::channel('pawcare')->info('Perubahan Status Kucing PawCare', [
                 'nama_kucing' => $cat->nama,
                 'status_lama' => $statusLama,
                 'status_baru' => $statusBaru,

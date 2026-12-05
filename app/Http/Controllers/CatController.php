@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Cat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class CatController extends Controller
 {
@@ -41,7 +42,7 @@ class CatController extends Controller
             $fotoPath = $request->file('foto')->store('cats', 'public');
         }
 
-        Cat::create([
+        $cat = Cat::create([
             'user_id' => Auth::id(),
             'nama' => $request->nama,
             'umur' => $request->umur,
@@ -52,6 +53,13 @@ class CatController extends Controller
             'foto' => $fotoPath,
             'deskripsi' => $request->deskripsi,
             'status' => 'tersedia',
+        ]);
+
+        Log::channel('pawcare')->info('Kucing ditambahkan', [
+            'cat_id' => $cat->id,
+            'nama' => $cat->nama,
+            'user_id' => Auth::id(),
+            'ada_foto' => $fotoPath !== null,
         ]);
 
         return redirect()
