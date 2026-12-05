@@ -19,7 +19,9 @@ RUN a2enmod rewrite
 WORKDIR /var/www/html
 
 # Dependency dulu (cache lebih efisien)
+# Folder database harus ada sebelum composer install karena autoload classmap
 COPY composer.json composer.lock ./
+COPY database ./database
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
 
 COPY package.json package-lock.json ./
@@ -36,9 +38,10 @@ ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri 's#/var/www/html#${APACHE_DOCUMENT_ROOT}#g' /etc/apache2/sites-available/*.conf \
     && sed -ri 's#/var/www/#${APACHE_DOCUMENT_ROOT}/#g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
 
-# Permission
-RUN chown -R www-data:www-data storage bootstrap/cache \
-    && chmod -R 775 storage bootstrap/cache
+# Folder yang dikecualikan .dockerignore harus dibuat ulang + permission
+RUN mkdir -p storage/logs storage/framework/cache/data storage/framework/sessions storage/framework/views bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache database \
+    && chmod -R 775 storage bootstrap/cache database
 
-# Start: ikuti port Railway, siapkan storage, migrasi, lalu jalankan Apache
-CMD ["sh", "-c", "sed -i \"s/Listen 80/Listen ${PORT:-80}/\" /etc/apache2/ports.conf && sed -i \"s/:80>/:${PORT:-80}>/\" /etc/apache2/sites-available/000-default.conf && php artisan storage:link --force; php artisan migrate --force --seed; apache2-foreground"]
+# Start: ikuti port Railway, siapkan SQLite + storage, migrasi, lalu jalankan Apache
+CMD ["sh", "-c", "sed -i \"s/Listen 80/Listen ${PORT:-80}/\" /etc/apache2/ports.conf && sed -i \"s/:80>/:${PORT:-80}>/\" /etc/apache2/sites-available/000-default.conf && touch database/database.sqlite && chown -R www-data:www-data database storage && php artisan storage:link --force; php artisan migrate --force --seed; apache2-foreground"]
