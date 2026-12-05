@@ -70,7 +70,7 @@ class AdoptionRequestController extends Controller
             'status' => AdoptionRequest::STATUS_MENUNGGU,
         ]);
 
-        Log::info('Pengajuan adopsi dibuat', [
+        Log::channel('pawcare')->info('Pengajuan adopsi dibuat', [
             'adoption_id' => $adoption->id,
             'cat_id' => $cat->id,
             'adopter_id' => $user->id,
@@ -127,7 +127,7 @@ class AdoptionRequestController extends Controller
             return back()->with('error', 'Kucing ini sudah tidak tersedia, pengajuan tidak dapat disetujui.');
         }
 
-        Log::info('Pengajuan adopsi disetujui', [
+        Log::channel('pawcare')->info('Pengajuan adopsi disetujui', [
             'adoption_id' => $adoptionRequest->id,
             'cat_id' => $adoptionRequest->cat_id,
             'admin_id' => $adminId,
@@ -156,7 +156,7 @@ class AdoptionRequestController extends Controller
             'processed_at' => now(),
         ]);
 
-        Log::info('Pengajuan adopsi ditolak', [
+        Log::channel('pawcare')->info('Pengajuan adopsi ditolak', [
             'adoption_id' => $adoptionRequest->id,
             'cat_id' => $adoptionRequest->cat_id,
             'admin_id' => $request->user()->id,
